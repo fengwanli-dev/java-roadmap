@@ -1,0 +1,16 @@
+# 统一换行符：源码入库一律 LF，Windows 脚本保留 CRLF
+# 目的：避免每次 commit 都刷 "LF will be replaced by CRLF" 警告，也让别人 clone 下来不会满屏改行
+* text=auto eol=lf
+
+*.java text eol=lf
+*.sql  text eol=lf
+*.md   text eol=lf
+
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+*.cmd  text eol=crlf
+
+*.png  binary
+*.jpg  binary
+*.xlsx binary
+*.docx binary
