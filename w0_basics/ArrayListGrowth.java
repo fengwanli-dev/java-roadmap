@@ -1,27 +1,23 @@
+package w0_basics;
+
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 
 /**
  * W0 实验：ArrayList 到底什么时候扩容、扩多少
  *
- * 运行前必须加 VM 参数（JDK 9 模块化之后，反射 java.util 的内部字段要先“开门”）：
- *
+ * 需要 VM 参数（JDK 9 之后反射 java.util 的内部字段要先"开门"）：
  *   --add-opens java.base/java.util=ALL-UNNAMED
  *
- * IDEA：右上角 Run 配置 -> Edit Configurations -> VM options 里粘贴上面那一行
- * 命令行（在本文件所在目录执行）：
- *   javac ArrayListGrowth.java
- *   java --add-opens java.base/java.util=ALL-UNNAMED ArrayListGrowth
+ * IDEA：运行配置已保存为「ArrayListGrowth (add-opens)」，选它直接运行
+ * 命令行（在项目根目录 E:\java-roadmap 执行）：
+ *   javac -encoding UTF-8 -d out\production\java-roadmap w0_basics\ArrayListGrowth.java
+ *   java --add-opens java.base/java.util=ALL-UNNAMED -cp out\production\java-roadmap w0_basics.ArrayListGrowth
  *
- * 预期结论（JDK 17，Temurin）：
- *   1. new ArrayList<>() 不立刻分配数组，延迟到第一次 add 才给容量 10
- *   2. 装不下时按 oldCapacity + (oldCapacity >> 1) 扩容，也就是 1.5 倍，向下取整
- *   3. 扩容 = 申请新数组 + 复制旧元素，是 O(n) 的，所以能预估大小时直接 new ArrayList<>(size)
- *
- * 自己动手部分（别跳过，面试真的会问）：
- *   - 把第 2 段的范围改成 add 到 100，数一数一共扩容几次
- *   - 把 ensureCapacity(100) 改成 50，再看第 4 段的容量变化，想清楚为什么
- *   - LinkedList 做同样的事，对比随机访问 10000 次的耗时
+ * 结论（JDK 17）：
+ *   1. new ArrayList<>() 不立刻分配数组，第一次 add 才给容量 10
+ *   2. 装不下时扩成 old + (old >> 1)，即 1.5 倍向下取整：10 → 15 → 22 → 33 → 49 → 73
+ *   3. 扩容 = 新建数组 + 复制旧元素，O(n)，能预估大小时用 new ArrayList<>(size)
  */
 public class ArrayListGrowth {
 
