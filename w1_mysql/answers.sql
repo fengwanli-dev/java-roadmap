@@ -148,12 +148,20 @@ EXPLAIN SELECT id, title, price
         WHERE status = 1
         ORDER BY price DESC;
 
--- 表里只有 6 行，优化器可能仍选全表扫描（type=ALL），这是正常的。
+-- 表里只有 6 行，理论上优化器可能选全表扫描（type=ALL）。
 -- 强制走索引再看一次，对比 key 和 Extra：
 EXPLAIN SELECT id, title, price
         FROM ticket FORCE INDEX (idx_status_price)
         WHERE status = 1
         ORDER BY price DESC;
+
+-- 实测结果（MySQL 8.4.0，本表 6 行，上面两条 EXPLAIN 都是这个结果）：
+--   type = ref
+--   key  = idx_status_price
+--   Extra = Backward index scan     ← 没有 Using filesort
+-- 说明索引既做了过滤（status = 1），又免掉了排序（price DESC 靠索引反向扫）。
+-- 反过来如果建的是 (price, status)，前缀是 price，过滤条件就用不上索引，只能全表扫。
+-- 数据量大了之后（十几万行）这个差距非常明显，这就是「最左前缀」的实战意义。
 
 -- Q20 超卖复现 + 修复
 -- 第 1 步：造一张库存只有 1 的票
