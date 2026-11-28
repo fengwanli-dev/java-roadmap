@@ -1,0 +1,19 @@
+# 编译产物
+target/
+out/
+bin/
+*.class
+*.jar
+*.war
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# 日志
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
