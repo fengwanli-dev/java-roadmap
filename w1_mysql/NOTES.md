@@ -96,3 +96,9 @@ EXPLAIN SELECT id, title, price FROM ticket WHERE status = 1 ORDER BY price DESC
 | | | |
 | | | |
 | | | |
+## 2026-12-02 本机实跑验证
+
+- 环境：MySQL 8.0.28（免安装 ZIP，E:\mysql，端口 3306，utf8mb4）
+- `schema.sql` 整份执行通过：seckill_demo 库 + user / ticket / orders / stock_log 四表
+- 种子数据行数：user 5、ticket 6、orders 12
+- 结论：11-28 写的 DDL 在 8.0.28 上语法与约束全部成立，无需修改
