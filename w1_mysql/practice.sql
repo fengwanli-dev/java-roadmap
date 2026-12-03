@@ -5,24 +5,50 @@
 USE seckill_demo;
 
 -- Q1  查所有在售的票（status = 1），只要 id、title、price，按价格从高到低。
+    SELECT id, title,price
+    FROM ticket
+    WHERE status = 1
+    ORDER BY price DESC;
 
 
 -- Q2  查出库存已经是 0 的票。
+SELECT id, title, stock
+FROM ticket
+WHERE stock =0;
+
+
 
 
 -- Q3  查出价格在 100 到 500 之间（含两端）的票，按价格升序。
+SELECT id, title, price
+FROM ticket
+WHERE price BETWEEN 100 AND 500
+ORDER BY price ASC;
+
 
 
 -- Q4  查出票名里带「演唱会」的票。
-
+SELECT id, title, price
+FROM ticket
+WHERE title like'%演唱会%'
+ORDER BY price DESC;
 
 -- Q5  查出最便宜的 3 张票（只看 id、title、price）。
-
+    SELECT id, title, price
+        FROM ticket
+        ORDER BY price ASC
+        LIMIT 3;
 
 -- Q6  一共有多少个用户？
 
+SELECT COUNT(*) AS user_count
+FROM user;
+
 
 -- Q7  每种订单状态（0 / 1 / 2）各有多少单？结果两列：status、单数。
+SELECT status, COUNT(*) AS order_count
+FROM `orders`
+GROUP BY status;
 
 
 -- Q8  每个用户的订单总金额。**没下过单的用户也要出现在结果里，金额显示 0**。
