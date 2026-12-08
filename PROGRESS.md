@@ -42,12 +42,32 @@
 | 12/02 | 索引原理 + 给表加索引，EXPLAIN 对比加索引前后（Q19） | [x] |
 | 12/02 | `practice.sql` 后 10 题（多表 / 子查询 / 条件聚合） | [x] |
 | 12/03 | 事务与隔离级别：两个会话手演「不可重复读」和「幻读」 | [ ] |
+| 12/03 | `practice.sql` Q1–Q7 完成并 push（83e4bfe） | [x] |
 | 12/03 | Q17 事务扣库存 + 写流水跑通 | [x] |
 | 12/04 | 造 10 万条数据，把深分页 `limit 100000,10` 优化到毫秒级 | [ ] |
+| 12/07 | `practice.sql` Q8–Q20 全部完成，脚本可重复跑（4e03d6d / 23f8b83） | [x] |
 | 12/04 | 8 条统计 SQL（日销 / Top10 / 环比）存成文件 | [ ] |
 | 12/05 | 手写 JDBC CRUD：增删改查 + 分页 + 条件查询 | [ ] |
 | 12/06 | HikariCP 连接池 + 把 CRUD 改成带分页和条件查询，提交 | [ ] |
 | 12/06 | Q20 亲手复现超卖（库存扣成 -1），并写一条不会超卖的 UPDATE | [ ] |
+
+## W2 · Spring Boot 工程化（12/07 – 12/13，压缩为 5 天）
+
+> 12/04–12/06 的索引失效 / 事务手演 / JDBC 手写未按计划执行，W2 只剩 5 天到 12/13 验收。
+> 取舍：JWT、Redis、独立 JDBC 课全部往后放，验收只看「8 个接口 + Postman 全通 + 能讲清」。
+
+| 日期 | 任务 | 完成 |
+| --- | --- | --- |
+| 12/08 | 建独立工程 `seckill-ticket`（Spring Boot 3.5.16 + JDK17 + MyBatis-Plus 3.5.19） | [x] |
+| 12/08 | `/hello` 与 `/db/ping` 跑通，确认连上 `seckill_demo`（6 票 / 12 单） | [x] |
+| 12/09 | 分层 Controller / Service / Mapper + Entity + 统一返回体 + 全局异常 | [ ] |
+| 12/09 | `GET /api/tickets` 查出 6 张票 | [ ] |
+| 12/10 | 分页查询 / 按 id 查 / 新增票 / 上下架，4 个接口 + Postman | [ ] |
+| 12/11 | 下单接口（库存校验 + `@Transactional`）+ `@Valid` + Knife4j 文档 | [ ] |
+| 12/12 | Postman 集合一键跑通 8 个接口 + 日志 traceId | [ ] |
+| 12/13 | 阶段一验收（按计划表「项目验收」页逐项打勾） | [ ] |
+
+工程位置：`C:\Users\fwlzs\IdeaProjects\seckill-ticket`（独立仓库，不放进本仓库）。
 
 ## 已踩过的坑（写下来就不会再踩第二次）
 
@@ -60,9 +80,13 @@
 7. 文件在 IDEA 里开着时，从外部改盘上的内容会被 IDE 的缓存覆盖。**改之前先关掉那个标签页。**
 8. `practice.sql` 不能整份无脑重跑：`CREATE INDEX` 第二次报 `1061 Duplicate key name`，Q17 每跑一次库存就少 2。**建索引前先查 `information_schema`（MySQL 没有 `CREATE INDEX IF NOT EXISTS`）；流水要用 `ROW_COUNT() = 1` 兜住，而且别在 UPDATE 和它之间夹 SELECT —— 夹了 `ROW_COUNT()` 就变成 -1。**
 
+9. IDEA 新建 Spring Boot 项目时模板默认给 **Spring Boot 4.x**，而 MyBatis-Plus 只支持 3.x。**建完第一件事是把 pom 里的 parent 版本改回 3.5.x**，否则接数据库必挂。
+10. Maven Central 在国内经常直接超时（卡住 10 分钟不动）。**在 `~/.m2/settings.xml` 配阿里云镜像**：`https://maven.aliyun.com/repository/public`。
+
 ## 下一步（不做别的）
 
-- 12/03–12/06：MySQL 建库建表 → 索引 + EXPLAIN → 事务 → JDBC（12/06 里程碑：手写 CRUD 跑通）
+- 12/09：分层 + 统一返回体 + 全局异常，跑通 `GET /api/tickets`
+- 12/13：阶段一验收（8 个接口 + Postman 全通）
 
 ## 硬线
 
