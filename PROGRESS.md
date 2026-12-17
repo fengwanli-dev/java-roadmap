@@ -54,7 +54,7 @@
 ## W2 · Spring Boot 工程化（12/07 – 12/13，压缩为 5 天）
 
 > 12/04–12/06 的索引失效 / 事务手演 / JDBC 手写未按计划执行，W2 只剩 5 天到 12/13 验收。
-> 取舍：JWT、Redis、独立 JDBC 课全部往后放，验收只看「8 个接口 + Postman 全通 + 能讲清」。
+> 取舍：JWT、Redis、独立 JDBC 课全部往后放，验收只看「10 个接口 + 一键验收全通 + 能讲清」。
 
 | 日期 | 任务 | 完成 |
 | --- | --- | --- |
@@ -65,12 +65,12 @@
 | 12/09 | 原子扣库存跑通：下单扣减、取消回补、重复取消被拦 | [x] |
 | 12/09 | 分层 Controller / Service / Mapper + Entity + 统一返回体 + 全局异常 | [x] |
 | 12/09 | `GET /api/tickets` 查出 6 张票 | [x] |
-| 12/10 | 分页查询 / 按 id 查 / 新增票 / 上下架，4 个接口 + Postman | [ ] |
+| 12/09 | 分页查询 / 按 id 查 / 新增票 / 上下架，4 个接口 + Postman | [x] |
 | 12/11 | 下单接口（库存校验 + `@Transactional`）+ `@Valid` | [x] |
 | 12/10 | 超卖实验提前做完：200 并发下错误版本卖出 200 张、库存剩 78；正确版本 100 单成功、库存归零 | [x] |
 | 12/10 | 可复现脚本 `loadtest.py` + 实验文档 `oversell.md` 一起进仓库 | [x] |
-| 12/12 | Postman 集合一键跑通 8 个接口 + 日志 traceId | [ ] |
-| 12/13 | 阶段一验收（按计划表「项目验收」页逐项打勾） | [ ] |
+| 12/17 | 一键验收脚本 `docs/http/stage1.http` 跑通 10 个接口（11 个请求，11/11 符合预期） | [x] |
+| 12/17 | 阶段一验收完成，记录见 `seckill-ticket/docs/acceptance/stage1-2026-12-17.md` | [x] |
 
 工程位置：`C:\Users\fwlzs\IdeaProjects\seckill-ticket`（独立仓库，不放进本仓库）。
 
@@ -88,17 +88,21 @@
 9. IDEA 新建 Spring Boot 项目时模板默认给 **Spring Boot 4.x**，而 MyBatis-Plus 只支持 3.x。**建完第一件事是把 pom 里的 parent 版本改回 3.5.x**，否则接数据库必挂。
 10. Maven Central 在国内经常直接超时（卡住 10 分钟不动）。**在 `~/.m2/settings.xml` 配阿里云镜像**：`https://maven.aliyun.com/repository/public`。
 
+11. **不用装 Postman 也能批量验接口**：IDEA Ultimate 自带 HTTP Client，写一个 `.http` 文件（`###` 分隔请求），点 `Run All Requests in File` 一次跑完；响应原文存在 `.idea/httpRequests/`（已 gitignore），排查时直接翻文件比看界面快。
+
+12. `git push` 报 `Failed to connect to github.com port 443`：先 `Resolve-DnsName github.com`。如果解析出 `57.155.x.x` / `20.247.x.x` 这类非 GitHub 真实 IP，就是 **DNS 被污染**，不是账号或网络问题。真实 IP（`20.205.243.166` / `140.82.114.4` / `20.27.177.113`）在 `hosts` 里固定一行即可。判断依据：`api.github.com` 能通而 `github.com` 不通，一定是这一条。
+
 ## 下一步（不做别的）
 
-- 12/10：逐个读懂 8 个接口并口述 3 分钟；Postman 集合跑全绿
-- 12/12：超卖实验（错误版本 → 压测复现 → 原子扣减对比）
-- 12/13：阶段一验收（8 个接口 + Postman 全通）
+- 12/17 晚：3 分钟口述 10 个接口 + 计划表打勾（日计划 22–24 行、里程碑第 6 行）
+- 12/18 起：W3 Redis（5 种类型、过期/淘汰、RDB vs AOF），里程碑「短链公网可访问」原定 12/20，需重排
+- Postman 桌面版：可选，IDEA HTTP Client 已够用
 
 ## 硬线
 
 | 节点 | 日期 |
 | --- | --- |
-| 阶段一验收（8 个接口 + Postman 全通） | 2026-12-13 |
+| 阶段一验收（10 个接口 + 一键验收全通） | 2026-12-13（实际 12-17 完成） |
 | 项目 demo 通过 | 2027-01-18 |
 | 开始投递 | 2027-01-25 |
 | 兜底决策（0 offer 就转测试开发） | 2027-03-31 |
