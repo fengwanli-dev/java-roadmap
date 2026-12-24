@@ -74,6 +74,24 @@
 
 工程位置：`C:\Users\fwlzs\IdeaProjects\seckill-ticket`（独立仓库，不放进本仓库）。
 
+## W3 · Redis 预扣减（12/18 – 12/26，实际 12/24 一次补完）
+
+> 12/18–12/23 学校实训在宁波，空档。12/24 一次补完 12/21–12/26 的工程内容；
+> 理论部分（5 种类型 / 过期淘汰 / RDB-AOF / 三大缓存问题）**还没看**，要单独补。
+
+| 日期 | 任务 | 完成 |
+| --- | --- | --- |
+| 12/24 | 装 Redis 5.0.14.1（`C:\Users\fwlzs\tools\redis`，开机自启脚本已放启动目录） | [x] |
+| 12/24 | Spring Data Redis 接入（`StringRedisTemplate`，没单独抽 CacheService） | [x] |
+| 12/24 | 启动预热 `preloadAll` + `GET /api/stats/redis-stock/{id}` 验证 | [x] |
+| 12/24 | Lua 原子扣减 `stock_deduct.lua`（1 成功 / 0 不足 / -1 未预热） | [x] |
+| 12/24 | 下单链路：Redis 预扣 → DB 原子兜底 → 失败回补；取消双回补 | [x] |
+| 12/24 | 降级：`app.redis-stock.enabled` 开关 + 断掉 Redis 实测仍可下单 | [x] |
+| 12/24 | 三组压测对比：A 先查后改 200 单 / B 纯 DB 100 单 / C Redis+DB 100 单 | [x] |
+| 待补 | Redis 基础理论（5 类型、过期、淘汰、RDB/AOF、穿透/击穿/雪崩） | [ ] |
+
+细节：`seckill-ticket/docs/redis-pre-deduct.md`、`docs/experiments/redis-vs-db.md`。
+
 ## 已踩过的坑（写下来就不会再踩第二次）
 
 1. `java -version` 提示找不到命令：PATH 改对了，但终端进程是旧的。**关掉终端重开**，IDEA 也要退出重进。
@@ -92,14 +110,17 @@
 
 12. `git push` 报 `Failed to connect to github.com port 443`：先 `Resolve-DnsName github.com`。如果解析出 `57.155.x.x` / `20.247.x.x` 这类非 GitHub 真实 IP，就是 **DNS 被污染**，不是账号或网络问题。真实 IP（`20.205.243.166` / `140.82.114.4` / `20.27.177.113`）在 `hosts` 里固定一行即可。判断依据：`api.github.com` 能通而 `github.com` 不通，一定是这一条。
 
+13. **PowerShell 5.1 的 `.ps1` 文件如果是 UTF-8 无 BOM，中文会被按 GBK 读成乱码**（`压测票` → `鍘嬫祴绁`），而且命令行传给 `mysql.exe` 的中文参数也会乱。要么脚本存成 **UTF-8 with BOM**，要么脚本里别写中文字面量（走环境变量或只处理 ASCII）。12/24 压测票标题就是这样变成乱码的。
+
 ## 下一步（不做别的）
 
-- 12/18–12/20：Redis 基础（5 种类型、过期/淘汰、RDB vs AOF、三大缓存问题）
-- 12/21–12/26：主项目接 Redis —— 库存预热 → Lua 原子扣减 → 下单改预扣减 + DB 兜底 → 三组压测对比
-- **12/26 里程碑**：Redis 预扣减 + Lua 跑通，同条件压测 0 超卖
-- 短链接项目已砍（12/17 重排决定），省下的 4 天全部投到主项目
-- Postman 桌面版：可选，IDEA HTTP Client 已够用
-- 完整排期见 `E:\desktop\jh\2027春招-Java后端作战计划-1202修订版.xlsx` 日计划页 12/18–01/18
+- **先补 Redis 理论**（半 1 天）：5 种类型适用场景、过期策略、8 种淘汰、RDB vs AOF、缓存穿透/击穿/雪崩各一句对策
+- 12/27–12/31：延迟关单（@Scheduled）、幂等（唯一索引）、限流（Guava RateLimiter）、异常兜底
+- 01/02：整体压测 v2 + 对比表
+- 01/03–01/09：Docker Compose + 公网部署 + Nginx（**01/04 前要有一台服务器**）
+- 01/10–01/18：README 定稿、讲稿、录屏、简历、总验收（留 2 天缓冲）
+- 短链接项目已砍（12/17 重排决定）；MQ 暂不在主线
+- 完整排期见 `E:\desktop\jh\2027春招-Java后端作战计划-1202修订版.xlsx` 日计划页
 
 ## 硬线
 
