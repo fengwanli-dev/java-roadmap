@@ -92,6 +92,17 @@
 
 细节：`seckill-ticket/docs/redis-pre-deduct.md`、`docs/experiments/redis-vs-db.md`。
 
+## W5 · 关单 / 幂等 / 限流（12/28 起，实训期晚上做）
+
+| 日期 | 任务 | 完成 |
+| --- | --- | --- |
+| 12/28 | 超时关单：@Scheduled 扫表（30s）+ 条件更新 `status=0→3` 幂等 + 回补 DB/Redis（实测 1 分钟阈值通过） | [x] |
+| 12/29 | 幂等：orders 唯一索引 + 重复提交压测 | [ ] |
+| 12/30 | 限流：Guava RateLimiter + 429 | [ ] |
+| 12/31 | 异常兜底：逐接口扫异常分支 + 日志 | [ ] |
+
+细节：`seckill-ticket/docs/order-timeout.md`。
+
 ## 已踩过的坑（写下来就不会再踩第二次）
 
 1. `java -version` 提示找不到命令：PATH 改对了，但终端进程是旧的。**关掉终端重开**，IDEA 也要退出重进。
