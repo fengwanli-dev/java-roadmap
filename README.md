@@ -1,50 +1,27 @@
 # java-roadmap
 
-2027 届 · Java 后端学习与实战记录
+学 Java 后端的记录，2027 届。2026 年 11 月底开始的，练习、笔记、踩过的坑都往这里放。进度表在 [PROGRESS.md](PROGRESS.md)，完成一项勾一项，没完成的也留着，不删。
 
-## 目标
+主项目不在这里，在 [seckill-ticket](https://github.com/fengwanli-dev/seckill-ticket)，已经部署上线了。这个仓库就是打基础的地方。
 
-- 2026.12 – 2027.01 打通 Java → MySQL → Spring Boot → Redis → 消息队列
-- 2027.01.18 前产出一个可公网访问的票务秒杀系统
+## 里面有什么
 
-## 仓库结构
+- `w0_basics/` — Java 基础练习。里面有个 ArrayList 扩容实验，反射读 `elementData` 看容量怎么涨：10 → 15 → 22 → 33 → 49 → 73，实测的。
+- `w1_mysql/` — MySQL 练习，`practice.sql` 是题目，`answers.sql` 是答案，笔记在 `NOTES.md`。
+- `w3_redis/` — Redis 笔记，还在补。
+- `Hello.java` — 刚装好 JDK 时跑的第一个文件，留着没删。
 
-| 目录 / 文件 | 内容 |
-| --- | --- |
-| `Hello.java` | 环境验证 |
-| `w0_basics/` | Java 基础：集合、异常、IO、Lambda |
-| `w1_mysql/` | MySQL 与 JDBC 练习 |
-| `w2_springboot/` | Spring Boot 3 分层与接口 |
-| `PROGRESS.md` | 每日打卡与踩坑记录 |
-
-> 目录随学习进度逐步补齐。Java 包名不能含连字符，所以目录统一用下划线。
-
-## 进度
-
-- [x] 2026-11-28 环境搭建：JDK 17、Git、GitHub 仓库初始化
-- [x] 2026-11-28 ArrayList 扩容实验：反射读 elementData，实测 10 → 15 → 22 → 33 → 49 → 73
-- [ ] Java 基础（集合 / 异常 / IO / Lambda）
-- [ ] MySQL 与 JDBC
-- [ ] Spring Boot 3 三层结构 + REST 接口
-- [ ] Redis 缓存与分布式锁
-- [ ] 票务秒杀系统上线
+目录名用下划线不用连字符，Java 包名不让有连字符，建包的时候踩过这个坑。
 
 ## 怎么跑
 
-`w0_basics` 里的实验需要 JDK 17；反射读取 `java.util` 内部字段要先开模块：
+`w0_basics` 里的实验要 JDK 17。反射读 `java.util` 内部字段得先开模块，不然直接报错：
 
 ```bash
 javac -encoding UTF-8 -d out/production/java-roadmap w0_basics/ArrayListGrowth.java
 java --add-opens java.base/java.util=ALL-UNNAMED -cp out/production/java-roadmap w0_basics.ArrayListGrowth
 ```
 
-## 记录方式
+## 提交习惯
 
-每个学习日至少一次 commit，commit message 统一用英文短句：
-
-```
-feat:  新增功能
-fix:   修复问题
-docs:  文档
-chore: 杂项（构建、配置）
-```
+commit message 用英文短句，`feat:` / `fix:` / `docs:` / `chore:` 开头。中文在 PowerShell 里提交会乱码，试过一次就改了。
